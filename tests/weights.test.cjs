@@ -13,7 +13,7 @@ for(const [source,target] of [
  ['2 x 30 lb','2 x 13.6 kg'],['20-lb table','9.1 kg table'],
  ['24” square cocktail table, 67lb','61 cm square cocktail table, 30.4 kg']
 ])test('mass syntax: '+source,()=>assert.equal(convertText(source),target));
-for(const source of ['45 kg','67 kilograms','Model-67lb','SKU67lbs','/files/67lb','https://example.com/67lb','67lb.csv','67lbf','67lb-ft','67lb/ft²','67 pounds per square foot','67 lb force','5 lb 8 oz','8 oz 5 lb','£20 pounds','£ 20 pounds','Costs 20 pounds','20 pounds sterling','20-pound-note','-24lb','1,20lb','1/0 lb','2 poundsign','1000001 lb'])test('preserve unsupported mass: '+source,()=>assert.equal(convertText(source),source));
+for(const source of ['74ln','45 kg','67 kilograms','Model-67lb','SKU67lbs','/files/67lb','https://example.com/67lb','67lb.csv','67lbf','67lb-ft','67lb/ft²','67 pounds per square foot','67 lb force','5 lb 8 oz','8 oz 5 lb','£20 pounds','£ 20 pounds','Costs 20 pounds','20 pounds sterling','20-pound-note','-24lb','1,20lb','1/0 lb','2 poundsign','1000001 lb'])test('preserve unsupported mass: '+source,()=>assert.equal(convertText(source),source));
 test('weight precision uses the same bounded setting as length',()=>{assert.equal(convertText('1 lb',6),'0.453592 kg');assert.equal(convertText('100 lb',0),'45 kg');assert.equal(convertText('1 lb',2),'0.45 kg');});
 test('mixed dimensions/weights, dynamic text, exact reversal and original FormData',async t=>{
  const source='72 inches, 100lbs';const dom=new JSDOM('<body><p>'+source+'</p><a href="/100lb">100lbs</a><form><input name="weight" value="100lbs"><select name="size"><option>100lbs</option></select></form>',{url:'https://portare.example/'});
