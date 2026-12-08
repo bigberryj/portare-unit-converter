@@ -44,9 +44,18 @@
     return text.replace(expression, function (match, group, unit, offset) {
       var before = text.slice(0, offset), after = text.slice(offset + match.length);
       var prev = before.slice(-1);
-      if (/[\w./'′+\-–—¼½¾⅐-⅞]/u.test(prev) || /[“"]$/.test(before)) return match;
+      var joinedDimension = /["″”][ \t]*[x×][ \t]*$/.test(before);
+      if ((/[\w./'′+\-–—¼½¾⅐-⅞]/u.test(prev) && !joinedDimension) || /[“"]$/.test(before)) return match;
       if (protectedSpans.some(function (span) { return offset < span[1] && offset + match.length > span[0]; })) return match;
-      if (/^\s*(?:[²³^]|[([{]?\s*(?:sq\b|square\b|cub(?:ic|ed)\b))/i.test(after)) return match;
+      var symbolUnit = /^["″”]$/.test(unit);
+      // Catalog names can have brand/shape/size words before their product noun.
+      // Bound the lookahead; do not accept arbitrary prose after a quote marker.
+      var productLabel = /^[ \t]*(?:(?:[a-z][a-z0-9’'-]*|sq\.|\d+)[ \t]+){0,5}(?:tables?|blankets?|covers?)\b/i.test(after);
+      // A 24-inch square table has a linear side length. "Square inches" and
+      // exponent/cubic notation are area/volume, and must remain unconverted.
+      var squareShape = /^\s*[([{]?\s*(?:square\b|sq\b\.?)/i.test(after) && (symbolUnit || productLabel);
+      var squareArea = /^\s*[([{]?\s*(?:square\b|sq\b\.?)\s*(?:inch(?:es)?\b|in\b|feet\b|foot\b|ft\b|centimet(?:er|re)s?\b|cm\b|millimet(?:er|re)s?\b|mm\b|met(?:er|re)s?\b|m\b|yards?\b|yd\b)/i.test(after);
+      if (/^\s*(?:[²³^]|[([{]?\s*(?:sq\b|square\b|squared\b|cub(?:ic|ed)\b))/i.test(after) && (!squareShape || squareArea)) return match;
       if (/\b(?:square|cubic|sq\.)\s*$/i.test(before)) return match;
       // Bare English "in" remains strict. Quote markers may precede a
       // dimensional suffix or known dimension prose (real catalog labels).
@@ -54,7 +63,7 @@
       if (unit.toLowerCase() === 'in' && !ending.test(after)) return match;
       // Explicit inch symbols can end a dimension before an annotation, e.g.
       // 30″ x 72″ (seats 6). Keep bare English "in" on its stricter path.
-      if (/^["″”]$/.test(unit) && !ending.test(after) && !/^\s*[([{]/.test(after) && !/^\s*(?:[hHlLwWdD]\b|(?:wide|deep|high|long|tall|thick|dia(?:m(?:eter)?)?|width|height|length|depth)\b)/i.test(after)) return match;
+      if (symbolUnit && !ending.test(after) && !productLabel && !/^\s*[([{]/.test(after) && !/^\s*(?:[hHlLwWdD]\b|(?:wide|deep|high|long|tall|thick|dia(?:m(?:eter)?)?|width|height|length|depth|round|square|rectangular|rectangle|oval|sq)\b)/i.test(after)) return match;
       // Do not convert URL fragments, SKU/model tokens, or thousands notation.
       var tokenStart = Math.max(before.lastIndexOf(' '), before.lastIndexOf('\n'), before.lastIndexOf('\t')) + 1;
       var token = before.slice(tokenStart) + match + (after.match(/^\S*/) || [''])[0];
@@ -66,7 +75,9 @@
         if (!Number.isFinite(inches) || inches < 0 || inches > 1000000) { valid = false; return raw; }
         return String(Number((inches * 2.54).toFixed(digits)));
       });
-      return valid ? converted + ' cm' : match;
+      var leadingSpace = joinedDimension && /[x×]$/.test(before) ? ' ' : '';
+      var trailingSpace = /^[x×](?=\s*(?:\d|\.\d))/.test(after) ? ' ' : '';
+      return valid ? leadingSpace + converted + ' cm' + trailingSpace : match;
     });
   }
 

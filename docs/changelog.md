@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.5 — 2026-12-07
+
+- Fixed protective-blanket descriptions: distinguish a square table's linear side length from actual square-inch/area notation.
+- Recognize bounded catalog descriptions with brand, size and shape words before table/blanket/cover nouns, and standalone round/oval/rectangular/square dimension labels. This fixes all 13 measured descriptions on the reported page rather than one hardcoded phrase.
+- Convert both dimensions around tightly joined x/× operators and add readable metric spacing. Exact original inch text is still retained for reversal.
+- Refreshed development-only undici to 8.14.1 within jsdom's existing supported range to clear the current high-severity audit findings; no Node dependencies are shipped to WordPress.
+- Added whole-list, dynamic option, form-value, model/prose and genuine area/volume regression coverage. Existing diameter and parenthetical-title fixes remain covered. No settings or database migration.
+
 ## 0.1.4 — 2026-10-15
 
 - Recognize Dia/Dia./Diam/Diam. diameter abbreviations after inch symbols, including the related-product title `Round 60″ Dia`.
