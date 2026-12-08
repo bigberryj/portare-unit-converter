@@ -1,0 +1,23 @@
+{
+  "settings_match": true,
+  "products": [
+    {
+      "id": 15347,
+      "authored_post_match": true,
+      "non_heartbeat_metadata_match": true,
+      "heartbeat_changed": false
+    },
+    {
+      "id": 8987,
+      "authored_post_match": true,
+      "non_heartbeat_metadata_match": true,
+      "heartbeat_changed": false
+    },
+    {
+      "id": 10747,
+      "authored_post_match": true,
+      "non_heartbeat_metadata_match": true,
+      "heartbeat_changed": false
+    }
+  ]
+}

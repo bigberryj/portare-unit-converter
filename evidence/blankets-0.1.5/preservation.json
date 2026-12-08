@@ -1,0 +1,38 @@
+{
+  "target_and_rectangle_exact_match": true,
+  "converter_settings_exact_match": true,
+  "round_authored_text_dimensions_attributes_match": true,
+  "records": [
+    {
+      "id": 15347,
+      "changed_post_fields": [],
+      "changed_metadata_keys": [],
+      "editor_heartbeat_changed": false
+    },
+    {
+      "id": 8987,
+      "changed_post_fields": [],
+      "changed_metadata_keys": [],
+      "editor_heartbeat_changed": false
+    },
+    {
+      "id": 10747,
+      "changed_post_fields": [
+        "post_modified",
+        "post_modified_gmt"
+      ],
+      "changed_metadata_keys": [
+        "_yoast_wpseo_primary_product_brand",
+        "_ppg_slides",
+        "_ppg_weight",
+        "_edit_last"
+      ],
+      "editor_heartbeat_changed": true
+    }
+  ],
+  "active": {
+    "version": "0.1.5",
+    "active": true
+  },
+  "deployed_files_match": true
+}
