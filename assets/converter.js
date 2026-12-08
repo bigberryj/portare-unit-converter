@@ -33,7 +33,7 @@
     var fraction = /^(\d+)\/(\d+)$/.exec(s);
     return fraction ? Number(fraction[1]) / Number(fraction[2]) : Number(s);
   }
-  function convertText(text, decimals) {
+  function convertLengthText(text, decimals) {
     if (typeof text !== 'string' || !text) return text;
     var digits = precision(decimals);
     // Never partially convert feet-and-inches or area/volume notation.
@@ -79,6 +79,38 @@
       var trailingSpace = /^[x×](?=\s*(?:\d|\.\d))/.test(after) ? ' ' : '';
       return valid ? leadingSpace + converted + ' cm' + trailingSpace : match;
     });
+  }
+
+  var weightNumber = '(?:\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?|' + number + ')';
+  var weightSeparator = '(?:[ \\t]*[–—-][ \\t]*|,[ \\t]+(?:and[ \\t]+)?|[ \\t]+and[ \\t]+|[ \\t]+to[ \\t]+)';
+  var weightExpression = new RegExp('(' + weightNumber + '(?:' + weightSeparator + weightNumber + ')*)[ \\t-]*(lbs?\\b|pounds?\\b)', 'gi');
+  function convertWeightText(text, decimals) {
+    if (typeof text !== 'string' || !text) return text;
+    var digits = precision(decimals);
+    return text.replace(weightExpression, function (match, group, unit, offset) {
+      var before = text.slice(0, offset), after = text.slice(offset + match.length);
+      var joinedRange = /(?:lbs?|pounds?)\.?\s*[–—-]\s*$/i.test(before);
+      if ((/[\w./@'′+\-–—]/u.test(before.slice(-1)) && !joinedRange) || /[“"]$/.test(before) || /[£$€¥]\s*$/.test(before) || /\d,$/.test(before)) return match;
+      var tokenStart = Math.max(before.lastIndexOf(' '), before.lastIndexOf('\n'), before.lastIndexOf('\t')) + 1;
+      var token = before.slice(tokenStart) + match + (after.match(/^\S*/) || [''])[0];
+      if (/(?:https?:|www\.|\/|@)/i.test(token.replace(/\d+\/\d+/g, '')) || /^\.\w/.test(after)) return match;
+      var suffix = after.replace(/^\.(?=\s|$|\/)/, '');
+      // Mass only: never partially convert pounds/ounces, force, torque or density.
+      if (/^\s*(?:[\/²³^·%]|per\b|force\b|[-·]\s*(?:ft\b|feet\b|foot\b|force\b))/i.test(suffix)) return match;
+      if (new RegExp('^\\s*(?:,|and)?\\s*' + weightNumber + '\\s*(?:oz\\b|ounces?\\b)', 'i').test(suffix) || /\b(?:oz|ounces?)\s*(?:,|and)?\s*$/i.test(before)) return match;
+      // The word "pounds" can be currency; obvious currency contexts stay untouched.
+      if (/^pound/i.test(unit) && (/\b(?:costs?|price|GBP|paid|pay|worth)\s*[:=]?\s*$/i.test(before) || /^[\s-]*(?:sterling|GBP|notes?)\b/i.test(suffix))) return match;
+      var valid = true;
+      var converted = group.replace(new RegExp(weightNumber, 'g'), function (raw) {
+        var pounds = numeric(raw.replace(/,/g, ''));
+        if (!Number.isFinite(pounds) || pounds < 0 || pounds > 1000000) { valid = false; return raw; }
+        return String(Number((pounds * 0.45359237).toFixed(digits)));
+      });
+      return valid ? converted + ' kg' : match;
+    });
+  }
+  function convertText(text, decimals) {
+    return convertWeightText(convertLengthText(text, decimals), decimals);
   }
 
   function init(win, options) {
@@ -136,12 +168,12 @@
       doc.querySelectorAll('[data-puc-toggle]').forEach(function (el) {
         el.setAttribute('aria-pressed', String(unit === 'cm'));
         var text = buttonLabel(unit);
-        el.setAttribute('aria-label', text + '. Showing ' + (unit === 'cm' ? 'centimeters' : 'inches') + '. Switch to ' + (unit === 'cm' ? 'inches' : 'centimeters'));
+        el.setAttribute('aria-label', text + '. Showing ' + (unit === 'cm' ? 'centimeters and kilograms' : 'inches and pounds') + '. Switch to ' + (unit === 'cm' ? 'inches and pounds' : 'centimeters and kilograms'));
         var label = el.querySelector('[data-puc-label]');
         if (label) label.textContent = text;
         else el.textContent = text;
       });
-      if (announce || storageBlocked) status.textContent = (unit === 'cm' ? 'Measurements shown in centimeters.' : 'Original inch measurements restored.') + (storageBlocked ? ' Your preference cannot be saved in this browser.' : '');
+      if (announce || storageBlocked) status.textContent = (unit === 'cm' ? 'Measurements shown in centimeters and kilograms.' : 'Original inch and pound measurements restored.') + (storageBlocked ? ' Your preference cannot be saved in this browser.' : '');
       status.classList.toggle('puc-status--visible', storageBlocked);
     }
     function eligible(node) { return node.parentElement && !node.parentElement.closest(excluded); }

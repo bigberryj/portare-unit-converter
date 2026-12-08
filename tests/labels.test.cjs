@@ -20,7 +20,7 @@ test('custom labels synchronize native, fallback, mobile, footer and newly added
  assert.match(doc.querySelector('p').textContent,/182.9 cm/);
  const extra=doc.createElement('button');extra.setAttribute('data-puc-toggle','');doc.body.append(extra);
  await new Promise(r=>dom.window.setTimeout(r,15));assert.equal(extra.textContent,'Metric centimetres');
- assert.match(extra.getAttribute('aria-label'),/^Metric centimetres\. Showing centimeters\. Switch to inches/);
+ assert.match(extra.getAttribute('aria-label'),/^Metric centimetres\. Showing centimeters and kilograms\. Switch to inches and pounds/);
  instance.setUnit('in');assert.equal(extra.textContent,'Imperial inches');assert.equal(doc.querySelector('p').textContent,'72 inches');
 });
 test('labels remain text, are excluded from conversion, and cannot inject markup',t=>{

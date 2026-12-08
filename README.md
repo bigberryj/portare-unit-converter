@@ -1,6 +1,6 @@
 # Portare Unit Converter
 
-Display-only inch-to-centimeter switching for WordPress, including Brizy-rendered content, WooCommerce labels, and asynchronously opened Portare quote forms. Version 0.1.5.
+Display-only inch-to-centimeter and pound-to-kilogram switching for WordPress, including Brizy-rendered content, WooCommerce labels, and asynchronously opened Portare quote forms. Version 0.1.6.
 
 ## Installation
 
@@ -25,11 +25,11 @@ PHP 7.4+ and WordPress 6.0+. No WooCommerce dependency, external service, conver
 - Set rounding from zero to three decimals. Trailing zeroes are omitted.
 - Place `[portare_unit_toggle]` in a shortcode-capable builder block for custom positioning. No automatic placement is required if a shortcode is used.
 
-The button reports the active display units. Clicking `Units: in` changes supported inch measurements to centimeters; clicking `Units: cm` restores the exact original authored text, rather than converting rounded values back mathematically.
+The button reports the active display units. Clicking `Units: in` changes supported inch and pound measurements to centimeters and kilograms; clicking `Units: cm` restores the exact original authored text, rather than converting rounded values back mathematically.
 
 ## What gets converted
 
-Supported text includes integer/decimal inch measurements, fractions, Unicode fractions, ranges, and dimensional groups with explicit inch units. Examples include `72" L x 30" W`, `3/8″ wide`, and dynamically loaded quote option labels such as `30" h`. Numbers without inch units remain untouched.
+Supported text includes integer/decimal inch measurements, fractions, Unicode fractions, ranges, and dimensional groups with explicit inch units. Examples include `72" L x 30" W`, `3/8″ wide`, and dynamically loaded quote option labels such as `30" h`. Pound measurements support lb/lbs/pound/pounds, decimals, fractions, ranges and comma-grouped thousands using 1 lb = 0.45359237 kg. One toggle changes both length and weight; the same decimal setting applies to both. Numbers without supported units remain untouched. Mixed pounds/ounces, force, torque, density and obvious British-currency contexts are conservatively excluded.
 
 Conversion only touches DOM text nodes. It never rewrites the WordPress database, Brizy layouts, URLs, product variation keys, quote selection values, prices, customer input, or stored quote records. An option without an explicit value is pinned to its original value before its visible label changes, preserving form submission semantics.
 

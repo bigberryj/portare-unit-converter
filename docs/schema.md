@@ -1,5 +1,7 @@
 # Storage schema
 
+As of 0.1.6 the legacy `in` state means original imperial text (inches/pounds), and `cm` means metric display (centimetres/kilograms). Stored keys, defaults, custom labels and browser preferences are unchanged; `decimals` applies to both conversions. No migration or catalog-weight update is performed.
+
 No custom tables or schema migrations. Activation adds defaults only if `puc_settings` is absent. Deactivation reverses the frontend enhancement; uninstall deletes only this disposable option. Catalog data, Brizy metadata, and quote records are not touched.
 
 ```mermaid

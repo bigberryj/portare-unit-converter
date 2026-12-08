@@ -73,10 +73,13 @@ test('preview unit buttons work without submit, preference writes, or changing i
   s.win.localStorage.setItem('puc_unit', 'in');
   s.preview.querySelector('[data-puc-preview-unit="cm"]').click();
   assert.equal(s.preview.querySelector('[data-puc-preview-measurement]').textContent, '182.9 cm');
+  assert.equal(s.preview.querySelector('[data-puc-preview-weight]').textContent, '45.4 kg');
   assert.equal(s.api.getUnit(), 'cm');assert.equal(s.field('default_unit').value, 'in');
   assert.equal(s.win.localStorage.getItem('puc_unit'), 'in');assert.equal(submitted, 0);
   s.change('decimals', '2');assert.equal(s.preview.querySelector('[data-puc-preview-measurement]').textContent, '182.88 cm');
+  assert.equal(s.preview.querySelector('[data-puc-preview-weight]').textContent, '45.36 kg');
   s.preview.querySelector('.puc-floating button').click();assert.equal(s.api.getUnit(), 'in');
+  assert.equal(s.preview.querySelector('[data-puc-preview-weight]').textContent, '100 lb');
   s.change('default_unit', 'cm');assert.equal(s.api.getUnit(), 'cm');
   s.win.close();
 });

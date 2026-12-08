@@ -52,11 +52,13 @@
         var mode = button.dataset.pucPreviewUnit || unit;
         button.textContent = label(mode);
         button.setAttribute('aria-pressed', String(mode === 'cm'));
-        button.setAttribute('aria-label', label(mode) + '. Preview ' + (mode === 'cm' ? 'centimeters' : 'inches') + ' button.');
+        button.setAttribute('aria-label', label(mode) + '. Preview ' + (mode === 'cm' ? 'centimeters and kilograms' : 'inches and pounds') + ' button.');
       });
       var decimals = Number(field('decimals').value);
       if (!Number.isInteger(decimals) || decimals < 0 || decimals > 3) decimals = 1;
       preview.querySelector('[data-puc-preview-measurement]').textContent = unit === 'cm' ? String(Number((72 * 2.54).toFixed(decimals))) + ' cm' : '72 inches';
+      var weightSample = preview.querySelector('[data-puc-preview-weight]');
+      if (weightSample) weightSample.textContent = unit === 'cm' ? String(Number((100 * 0.45359237).toFixed(decimals))) + ' kg' : '100 lb';
       if (notice) notice.textContent = invalid ? 'Enter a six-digit hex colour, such as #173942. The preview keeps the last valid colour.' : (!enabled ? 'Converter is disabled. Sample buttons still show your chosen appearance.' : 'Preview only — Save Changes applies these settings to the website.');
     }
     unit = field('default_unit').value === 'cm' ? 'cm' : 'in';

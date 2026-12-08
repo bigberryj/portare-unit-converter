@@ -3,13 +3,13 @@ Contributors: bigberryj
 Tags: inches, centimetres, units, display
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 0.1.5
+Stable tag: 0.1.6
 License: MIT
 
-Display-only inches to centimetres toggle. No WooCommerce dependency.
+Display-only inches to centimetres and pounds to kilograms toggle. No WooCommerce dependency.
 
 == Description ==
-A lightweight sitewide frontend enhancement for explicitly labelled inch measurements. Authored posts, Brizy content, product dimensions, WooCommerce variation payloads, prices and numeric form inputs are never rewritten. Turning back to inches restores the original display text.
+A lightweight sitewide frontend enhancement for explicitly labelled inch and pound measurements. Metric mode converts both to centimetres and kilograms using the same rounding setting; existing custom button labels are preserved. Authored posts, Brizy content, product dimensions, WooCommerce variation payloads, prices and numeric form inputs are never rewritten. Turning back to inches restores the original display text.
 
 Choose floating, header/menu and footer placements independently, or use [portare_unit_toggle] anywhere shortcodes are rendered. All controls stay synchronised by the frontend script. Settings are under Settings > Portare Unit Converter and require manage_options. The Settings API protects saves with its nonce and capability checks.
 
@@ -37,6 +37,9 @@ Use [portare_unit_toggle] in an element that renders WordPress shortcodes. It wo
 Yes. WordPress colour pickers and a live preview update the button background, text colour, radius, edge offset and placement immediately. Preview buttons demonstrate both unit states. Changes stay inside the settings preview until Save Changes; the live website and browser unit preference are not modified by preview clicks.
 
 == Changelog ==
+= 0.1.6 =
+Added pounds-to-kilograms conversion to the existing toggle. Supports lb/lbs/pound/pounds, exact restoration and shared rounding; includes a weight sample in the live preview. Existing labels and stored product/quote data are preserved.
+
 = 0.1.5 =
 Fixed square/round protective-blanket table descriptions, brand/size-qualified table measurements and tightly joined compound dimensions. Genuine area/volume notation remains excluded; toggling back restores original text.
 

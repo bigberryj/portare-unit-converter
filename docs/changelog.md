@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.6 — 2026-12-07
+
+- The existing unit toggle now converts lb/lbs/pound/pounds to kilograms alongside inches to centimetres, including explicit labels without spaces such as `67lb`.
+- Supports fractional/decimal weights, ranges and comma-grouped thousands with exact factor 0.45359237 and the existing precision setting. Currency-like pound text, model/URL tokens, mixed pounds/ounces and force/torque/density units are conservatively excluded.
+- Exact original restoration and immutable submitted values reuse the existing DOM engine. Stored product weights, author content, quote values and custom button labels are not rewritten.
+- Updated screen-reader announcements, settings help and isolated live weight preview. Existing in/cm preference/option values remain compatible; no new settings keys or migrations.
+
 ## 0.1.5 — 2026-12-07
 
 - Fixed protective-blanket descriptions: distinguish a square table's linear side length from actual square-inch/area notation.

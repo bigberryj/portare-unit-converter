@@ -6,8 +6,8 @@ PHP registers a single Settings API option, frontend assets, menu-item filter, s
 flowchart LR
  A[Settings API option] --> B[PHP asset config + controls]
  B --> C[Browser text conversion]
- D[Authored DOM inch text] --> C
- C --> E[Centimeter display]
+ D[Authored DOM inch and pound text] --> C
+ C --> E[Centimeter and kilogram display]
  C --> F[Exact original text restore]
  G[Quote AJAX labels] --> C
  H[Form values + database] -. unchanged .-> H
