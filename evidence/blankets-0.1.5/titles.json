@@ -1,0 +1,25 @@
+{
+  "checks": [
+    "desktop: the-portable-folding-table: current authored title copies found (operator-renamed titles, not obsolete fixtures)",
+    "desktop: the-portable-folding-table: installed 0.1.5 asset",
+    "desktop: the-portable-folding-table: all title copies convert dimensions while retaining seats",
+    "desktop: the-portable-folding-table: all current title copies restore exact inches",
+    "desktop: the-portable-folding-table: no new frontend exceptions",
+    "desktop: the-portable-round-table: current authored title copies found (operator-renamed titles, not obsolete fixtures)",
+    "desktop: the-portable-round-table: installed 0.1.5 asset",
+    "desktop: the-portable-round-table: all title copies convert dimensions while retaining seats",
+    "desktop: the-portable-round-table: all current title copies restore exact inches",
+    "desktop: the-portable-round-table: no new frontend exceptions",
+    "phone: the-portable-folding-table: current authored title copies found (operator-renamed titles, not obsolete fixtures)",
+    "phone: the-portable-folding-table: installed 0.1.5 asset",
+    "phone: the-portable-folding-table: all title copies convert dimensions while retaining seats",
+    "phone: the-portable-folding-table: all current title copies restore exact inches",
+    "phone: the-portable-folding-table: no new frontend exceptions",
+    "phone: the-portable-round-table: current authored title copies found (operator-renamed titles, not obsolete fixtures)",
+    "phone: the-portable-round-table: installed 0.1.5 asset",
+    "phone: the-portable-round-table: all title copies convert dimensions while retaining seats",
+    "phone: the-portable-round-table: all current title copies restore exact inches",
+    "phone: the-portable-round-table: no new frontend exceptions"
+  ],
+  "count": 20
+}

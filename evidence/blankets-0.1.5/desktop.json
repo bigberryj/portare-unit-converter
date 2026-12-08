@@ -1,0 +1,90 @@
+{
+  "checks": [
+    "desktop: fresh page starts in inches",
+    "desktop: normal reported URL loads installed 0.1.5 asset",
+    "desktop: saved one-decimal precision preserved",
+    "desktop: all captured blanket descriptions remain authored in inches",
+    "desktop: real control switches to metric",
+    "desktop: converts 30”x 72” Portare dining table -> 76.2 cm x 182.9 cm Portare dining table",
+    "desktop: converts 48”x 96” Kings dining table -> 121.9 cm x 243.8 cm Kings dining table",
+    "desktop: converts 60” small round dining table -> 152.4 cm small round dining table",
+    "desktop: converts 72” large round dining table -> 182.9 cm large round dining table",
+    "desktop: converts 30”x 72” buffet table -> 76.2 cm x 182.9 cm buffet table",
+    "desktop: converts 30”x 72” meeting table -> 76.2 cm x 182.9 cm meeting table",
+    "desktop: converts 18”x 60” seminar table -> 45.7 cm x 152.4 cm seminar table",
+    "desktop: converts 24” square cocktail table -> 61 cm square cocktail table",
+    "desktop: converts 30” round cocktail table -> 76.2 cm round cocktail table",
+    "desktop: converts 36” square cocktail table -> 91.4 cm square cocktail table",
+    "desktop: converts 36” round cocktail table -> 91.4 cm round cocktail table",
+    "desktop: converts 42” square cocktail table -> 106.7 cm square cocktail table",
+    "desktop: converts 42” round cocktail table -> 106.7 cm round cocktail table",
+    "desktop: all page link targets unchanged",
+    "desktop: 24-inch example visible and unobscured",
+    "desktop: every description restores original inches exactly",
+    "desktop: repeated toggles have no rounding drift",
+    "desktop: no new exceptions before reload; exact screenshot-only Brizy baseline recorded",
+    "desktop: remembered metric mode converts whole list after reload",
+    "desktop: no new exceptions after reload"
+  ],
+  "count": 25,
+  "cases": [
+    {
+      "source": "30”x 72” Portare dining table",
+      "metric": "76.2 cm x 182.9 cm Portare dining table"
+    },
+    {
+      "source": "48”x 96” Kings dining table",
+      "metric": "121.9 cm x 243.8 cm Kings dining table"
+    },
+    {
+      "source": "60” small round dining table",
+      "metric": "152.4 cm small round dining table"
+    },
+    {
+      "source": "72” large round dining table",
+      "metric": "182.9 cm large round dining table"
+    },
+    {
+      "source": "30”x 72” buffet table",
+      "metric": "76.2 cm x 182.9 cm buffet table"
+    },
+    {
+      "source": "30”x 72” meeting table",
+      "metric": "76.2 cm x 182.9 cm meeting table"
+    },
+    {
+      "source": "18”x 60” seminar table",
+      "metric": "45.7 cm x 152.4 cm seminar table"
+    },
+    {
+      "source": "24” square cocktail table",
+      "metric": "61 cm square cocktail table"
+    },
+    {
+      "source": "30” round cocktail table",
+      "metric": "76.2 cm round cocktail table"
+    },
+    {
+      "source": "36” square cocktail table",
+      "metric": "91.4 cm square cocktail table"
+    },
+    {
+      "source": "36” round cocktail table",
+      "metric": "91.4 cm round cocktail table"
+    },
+    {
+      "source": "42” square cocktail table",
+      "metric": "106.7 cm square cocktail table"
+    },
+    {
+      "source": "42” round cocktail table",
+      "metric": "106.7 cm round cocktail table"
+    }
+  ],
+  "baseline_errors_before_reload": [
+    "TypeError: e.get is not a function\n    at https://portare.up.railway.app/wp-content/plugins/brizy-pro/public/editor-build/prod/js/preview.pro.min.js?ver=244-wp:1:6044\n    at https://portare.up.railway.app/wp-content/plugins/brizy/public/editor-build/prod/editor/js/preview.min.js?ver=383-wp:1:7320\n    at Array.forEach (<anonymous>)\n    at Object.emit (https://portare.up.railway.app/wp-content/plugins/brizy/public/editor-build/prod/editor/js/preview.min.js?ver=383-wp:1:7309)\n    at Object.emit (https://portare.up.railway.app/wp-content/plugins/brizy/public/editor-build/prod/editor/js/preview.min.js?ver=383-wp:1:7680)\n    at https://portare.up.railway.app/wp-content/plugins/brizy/public/editor-build/prod/editor/js/preview.min.js?ver=383-wp:1:8052",
+    "TypeError: e.get is not a function\n    at https://portare.up.railway.app/wp-content/plugins/brizy-pro/public/editor-build/prod/js/preview.pro.min.js?ver=244-wp:1:6044\n    at https://portare.up.railway.app/wp-content/plugins/brizy/public/editor-build/prod/editor/js/preview.min.js?ver=383-wp:1:7320\n    at Array.forEach (<anonymous>)\n    at Object.emit (https://portare.up.railway.app/wp-content/plugins/brizy/public/editor-build/prod/editor/js/preview.min.js?ver=383-wp:1:7309)\n    at Object.emit (https://portare.up.railway.app/wp-content/plugins/brizy/public/editor-build/prod/editor/js/preview.min.js?ver=383-wp:1:7680)\n    at https://portare.up.railway.app/wp-content/plugins/brizy/public/editor-build/prod/editor/js/preview.min.js?ver=383-wp:1:8052",
+    "TypeError: e.get is not a function\n    at https://portare.up.railway.app/wp-content/plugins/brizy-pro/public/editor-build/prod/js/preview.pro.min.js?ver=244-wp:1:6044\n    at https://portare.up.railway.app/wp-content/plugins/brizy/public/editor-build/prod/editor/js/preview.min.js?ver=383-wp:1:7320\n    at Array.forEach (<anonymous>)\n    at Object.emit (https://portare.up.railway.app/wp-content/plugins/brizy/public/editor-build/prod/editor/js/preview.min.js?ver=383-wp:1:7309)\n    at Object.emit (https://portare.up.railway.app/wp-content/plugins/brizy/public/editor-build/prod/editor/js/preview.min.js?ver=383-wp:1:7680)\n    at https://portare.up.railway.app/wp-content/plugins/brizy/public/editor-build/prod/editor/js/preview.min.js?ver=383-wp:1:8052"
+  ],
+  "baseline_errors_after_reload": []
+}
