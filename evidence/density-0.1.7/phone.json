@@ -1,0 +1,27 @@
+{
+  "viewport": "phone",
+  "checks": [
+    "normal URL loads 0.1.7",
+    "all four authored density labels present",
+    "physical click selects metric",
+    "whole density/mass/dimensions label: 544.6 kg/m\u00b3 or 30.4 kg for a 76.2 cm x 182.9 cm x 76.2 cm high Portare",
+    "whole density/mass/dimensions label: 448.5 kg/m\u00b3.or 25.4 kg\u00a0for a 76.2 cm x 182.9 cm x 76.2 cm high Portare",
+    "whole density/mass/dimensions label: 656.8 kg/m\u00b3 or 36.7 kg\u00a0for a 76.2 cm x 182.9 cm x 76.2 cm high Portare",
+    "whole density/mass/dimensions label: 608.7 kg/m\u00b3 or 33.6 kg\u00a0for a 76.2 cm x 182.9 cm x 76.2 cm high Portare",
+    "form values unchanged",
+    "link targets unchanged",
+    "exact imperial restoration",
+    "repeat toggles do not drift",
+    "remembered metric navigation converts all four",
+    "34-pound density visible and unobscured",
+    "no page overflow",
+    "no new exceptions beyond exact known builder baseline"
+  ],
+  "count": 15,
+  "metric_labels": [
+    "544.6 kg/m\u00b3 or 30.4 kg for a 76.2 cm x 182.9 cm x 76.2 cm high Portare",
+    "448.5 kg/m\u00b3.or 25.4 kg\u00a0for a 76.2 cm x 182.9 cm x 76.2 cm high Portare",
+    "656.8 kg/m\u00b3 or 36.7 kg\u00a0for a 76.2 cm x 182.9 cm x 76.2 cm high Portare",
+    "608.7 kg/m\u00b3 or 33.6 kg\u00a0for a 76.2 cm x 182.9 cm x 76.2 cm high Portare"
+  ]
+}

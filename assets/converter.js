@@ -109,8 +109,32 @@
       return valid ? converted + ' kg' : match;
     });
   }
+  // Density is a complete compound unit, not an ordinary pound weight.
+  // Exact definitions: 1 lb = 0.45359237 kg; 1 ft = 0.3048 m.
+  var cubicFeet = '(?:cu\\.?[ \\t]*(?:ft|feet|foot)\\b(?:\\.(?!\\w))?|cubic[ \\t]+(?:feet|foot|ft)\\b(?:\\.(?!\\w))?|ft(?:³|\\^3|3)(?![a-z0-9])(?:\\.(?!\\w))?)';
+  var densityExpression = new RegExp('(' + weightNumber + '(?:' + weightSeparator + weightNumber + ')*)[ \\t]*(?:lbs?\\b|pounds?\\b)\\.?[ \\t]*(?:/|per\\b)[ \\t]*' + cubicFeet, 'gi');
+  function convertDensityText(text, decimals) {
+    if (typeof text !== 'string' || !text) return text;
+    var digits = precision(decimals);
+    return text.replace(densityExpression, function (match, group, offset) {
+      var before = text.slice(0, offset), after = text.slice(offset + match.length);
+      // Avoid identifiers, URLs, currency, negative quantities and further compounds.
+      if (/[\w./@'′+\-–—]/u.test(before.slice(-1)) || /[£$€¥“"]\s*$/.test(before)) return match;
+      if (/^[\w²³^]|^\.(?!or\b)\w|^\s*(?:[/·]|[-–—]\s*[a-z]|per\b)/i.test(after)) return match;
+      if (/\d,$/.test(before) || /\b(?:costs?|price|GBP|paid|pay|worth)\s*[:=]?\s*$/i.test(before)) return match;
+      var token = before.slice(Math.max(before.lastIndexOf(' '), before.lastIndexOf('\n'), before.lastIndexOf('\t')) + 1) + match;
+      if (/(?:https?:|www\.|@)/i.test(token)) return match;
+      var valid = true;
+      var converted = group.replace(new RegExp(weightNumber, 'g'), function (raw) {
+        var pounds = numeric(raw.replace(/,/g, ''));
+        if (!Number.isFinite(pounds) || pounds < 0 || pounds > 1000000) { valid = false; return raw; }
+        return String(Number((pounds * (0.45359237 / Math.pow(0.3048, 3))).toFixed(digits)));
+      });
+      return valid ? converted + ' kg/m³' : match;
+    });
+  }
   function convertText(text, decimals) {
-    return convertWeightText(convertLengthText(text, decimals), decimals);
+    return convertWeightText(convertLengthText(convertDensityText(text, decimals), decimals), decimals);
   }
 
   function init(win, options) {

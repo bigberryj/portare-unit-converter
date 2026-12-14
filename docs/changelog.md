@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.7 — 2026-12-14
+
+- Added complete density-unit parsing before ordinary mass conversion: lbs/cu.ft, cubic foot/feet and ft³/ft^3/ft3 notation convert to kg/m³.
+- Uses exact pound/foot definitions and the existing rounding preference; 34 lbs/cu.ft becomes 544.6 kg/m³ at one decimal.
+- Reuses original-text restoration and immutable form values. No authored-content, stored catalog, settings or database schema changes.
+- Regression coverage includes all four published Features-page density labels, unsupported compound units, dynamic insertion and repeat toggles.
+
 ## 0.1.6 — 2026-12-07
 
 - The existing unit toggle now converts lb/lbs/pound/pounds to kilograms alongside inches to centimetres, including explicit labels without spaces such as `67lb`.

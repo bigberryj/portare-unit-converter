@@ -1,6 +1,6 @@
 # Portare Unit Converter
 
-Display-only inch-to-centimeter and pound-to-kilogram switching for WordPress, including Brizy-rendered content, WooCommerce labels, and asynchronously opened Portare quote forms. Version 0.1.6.
+Display-only inch-to-centimeter and pound-to-kilogram switching for WordPress, including Brizy-rendered content, WooCommerce labels, and asynchronously opened Portare quote forms. Version 0.1.7.
 
 ## Installation
 
@@ -29,7 +29,7 @@ The button reports the active display units. Clicking `Units: in` changes suppor
 
 ## What gets converted
 
-Supported text includes integer/decimal inch measurements, fractions, Unicode fractions, ranges, and dimensional groups with explicit inch units. Examples include `72" L x 30" W`, `3/8″ wide`, and dynamically loaded quote option labels such as `30" h`. Pound measurements support lb/lbs/pound/pounds, decimals, fractions, ranges and comma-grouped thousands using 1 lb = 0.45359237 kg. One toggle changes both length and weight; the same decimal setting applies to both. Numbers without supported units remain untouched. Mixed pounds/ounces, force, torque, density and obvious British-currency contexts are conservatively excluded.
+Supported text includes integer/decimal inch measurements, fractions, Unicode fractions, ranges, and dimensional groups with explicit inch units. Examples include `72" L x 30" W`, `3/8″ wide`, and dynamically loaded quote option labels such as `30" h`. Pound measurements support lb/lbs/pound/pounds, decimals, fractions, ranges and comma-grouped thousands using 1 lb = 0.45359237 kg. One toggle changes both length and weight; the same decimal setting applies to both. Numbers without supported units remain untouched. Density labels such as `34 lbs/cu.ft`, `lb/ft³` and pounds per cubic foot convert to kg/m³ using 0.45359237 / 0.3048³; `34 lbs/cu.ft` displays as `544.6 kg/m³` at one decimal. Mixed pounds/ounces, force, torque, unsupported compound units and obvious British-currency contexts are conservatively excluded.
 
 Conversion only touches DOM text nodes. It never rewrites the WordPress database, Brizy layouts, URLs, product variation keys, quote selection values, prices, customer input, or stored quote records. An option without an explicit value is pinned to its original value before its visible label changes, preserving form submission semantics.
 
