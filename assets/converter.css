@@ -66,12 +66,12 @@
   color: #172b3a;
   font: 14px/1.4 system-ui, sans-serif;
 }
-/* One four-second welcome cue on the WordPress front page only.
+/* Finite one-second pulses: ten on the homepage, three elsewhere.
    A separate layer preserves the button's normal/pressed/focus appearance.
    No motion (or decorative layer) is added for reduced-motion visitors. */
 @media (prefers-reduced-motion: no-preference) {
-  body.home .puc-control { position: relative; }
-  body.home .puc-control::after {
+  .puc-control { position: relative; }
+  body:not(.wp-admin) .puc-control::after {
     content: "";
     position: absolute;
     inset: -4px;
@@ -79,13 +79,12 @@
     pointer-events: none;
     box-shadow: 0 0 10px 4px rgb(235 184 83 / 75%), 0 0 22px 9px rgb(235 184 83 / 35%);
     opacity: 0;
-    animation: puc-intro-halo 4s ease-in-out 1 both;
+    animation: puc-intro-halo 1s ease-in-out 3 both;
   }
+  body.home .puc-control::after { animation-iteration-count: 10; }
   @keyframes puc-intro-halo {
     0% { opacity: 0; }
-    18% { opacity: 1; }
-    42% { opacity: 0.35; }
-    62% { opacity: 0.9; }
+    50% { opacity: 1; }
     100% { opacity: 0; }
   }
 }

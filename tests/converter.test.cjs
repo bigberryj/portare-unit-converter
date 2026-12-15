@@ -325,7 +325,7 @@ test('stylesheet parses and only plugin-owned selectors are used', t => {
   assert.ok(style.sheet.cssRules.length > 10);
   function check(rules) {
     for (const rule of rules) {
-      if (rule.selectorText) for (const selector of rule.selectorText.split(',')) assert.match(selector.trim(), /^(?:body\.home\s+)?\.puc-/);
+      if (rule.selectorText) for (const selector of rule.selectorText.split(',')) assert.match(selector.trim(), /^(?:body(?:\.home|:not\(\.wp-admin\))\s+)?\.puc-/);
       if (rule.cssRules) check(rule.cssRules);
     }
   }

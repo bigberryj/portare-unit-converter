@@ -1,0 +1,177 @@
+{
+  "checks": [
+    ": normal page loads 0.1.9",
+    ": one animation ends after 10 seconds",
+    ": exact 10 one-second pulses",
+    ": finite non-intercepting timing",
+    ": visible initial halo",
+    ": fully invisible after completion",
+    ": no animation layout shift",
+    ": physical unit click works",
+    ": toggle/refresh do not replay",
+    ": no horizontal overflow",
+    ": reduced motion skips halo",
+    "features/: normal page loads 0.1.9",
+    "features/: one animation ends after 3 seconds",
+    "features/: exact 3 one-second pulses",
+    "features/: finite non-intercepting timing",
+    "features/: visible initial halo",
+    "features/: fully invisible after completion",
+    "features/: no animation layout shift",
+    "features/: physical unit click works",
+    "features/: toggle/refresh do not replay",
+    "features/: no horizontal overflow",
+    "features/: reduced motion skips halo",
+    "shipped density parser remains correct"
+  ],
+  "count": 23,
+  "reports": [
+    {
+      "page": "home",
+      "recorded": {
+        "starts": [
+          {
+            "pseudo": "::after"
+          }
+        ],
+        "ends": [
+          10
+        ],
+        "iterations": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "samples": [
+          {
+            "ms": 250,
+            "opacity": "0.719596",
+            "duration": "1s",
+            "count": "10",
+            "pointer": "none",
+            "rect": {
+              "x": 1284.671875,
+              "y": 936,
+              "width": 120.328125,
+              "height": 44,
+              "top": 936,
+              "right": 1405,
+              "bottom": 980,
+              "left": 1284.671875
+            }
+          },
+          {
+            "ms": 750,
+            "opacity": "0.187462",
+            "duration": "1s",
+            "count": "10",
+            "pointer": "none",
+            "rect": {
+              "x": 1284.671875,
+              "y": 936,
+              "width": 120.328125,
+              "height": 44,
+              "top": 936,
+              "right": 1405,
+              "bottom": 980,
+              "left": 1284.671875
+            }
+          },
+          {
+            "ms": 10300,
+            "opacity": "0",
+            "duration": "1s",
+            "count": "10",
+            "pointer": "none",
+            "rect": {
+              "x": 1284.671875,
+              "y": 936,
+              "width": 120.328125,
+              "height": 44,
+              "top": 936,
+              "right": 1405,
+              "bottom": 980,
+              "left": 1284.671875
+            }
+          }
+        ]
+      }
+    },
+    {
+      "page": "features/",
+      "recorded": {
+        "starts": [
+          {
+            "pseudo": "::after"
+          }
+        ],
+        "ends": [
+          3
+        ],
+        "iterations": [
+          1,
+          2
+        ],
+        "samples": [
+          {
+            "ms": 250,
+            "opacity": "0.768241",
+            "duration": "1s",
+            "count": "3",
+            "pointer": "none",
+            "rect": {
+              "x": 1245.265625,
+              "y": 936,
+              "width": 159.734375,
+              "height": 44,
+              "top": 936,
+              "right": 1405,
+              "bottom": 980,
+              "left": 1245.265625
+            }
+          },
+          {
+            "ms": 750,
+            "opacity": "0.23172",
+            "duration": "1s",
+            "count": "3",
+            "pointer": "none",
+            "rect": {
+              "x": 1245.265625,
+              "y": 936,
+              "width": 159.734375,
+              "height": 44,
+              "top": 936,
+              "right": 1405,
+              "bottom": 980,
+              "left": 1245.265625
+            }
+          },
+          {
+            "ms": 3300,
+            "opacity": "0",
+            "duration": "1s",
+            "count": "3",
+            "pointer": "none",
+            "rect": {
+              "x": 1245.265625,
+              "y": 936,
+              "width": 159.734375,
+              "height": 44,
+              "top": 936,
+              "right": 1405,
+              "bottom": 980,
+              "left": 1245.265625
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -29,7 +29,7 @@ The button reports the active display units. Clicking `Units: in` changes suppor
 
 ## Homepage introduction
 
-On each homepage load, the unit button has a soft golden halo that fades out completely after four seconds. It does not loop or replay when changing units and does not run on other pages. Visitors requesting reduced motion get the unchanged static button. This is a CSS-only decorative layer: no extra requests, timers, settings, storage or content changes.
+On each page load, the unit button has a soft golden halo that pulses once per second for ten seconds on the homepage and three seconds on other frontend pages, then stops completely. It does not replay when changing units. Admin previews are excluded. Visitors requesting reduced motion get the unchanged static button. This is a CSS-only decorative layer: no extra requests, timers, settings, storage or content changes.
 
 ## What gets converted
 

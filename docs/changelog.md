@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.9 — 2026-12-15
+
+- Changed the finite halo to one-second pulses: ten on the homepage and three on other frontend pages, then fully invisible.
+- Preserved reduced-motion exclusion, unchanged interaction/layout and no replay on unit toggles. Admin previews excluded. No JavaScript, settings, content or schema changes.
+
 ## 0.1.8 — 2026-12-14
 
 - Added a homepage-only four-second golden halo on unit controls, fading completely and never looping.

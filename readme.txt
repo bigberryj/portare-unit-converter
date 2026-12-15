@@ -3,7 +3,7 @@ Contributors: bigberryj
 Tags: inches, centimetres, units, display
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 0.1.8
+Stable tag: 0.1.9
 License: MIT
 
 Display-only inches to centimetres and pounds to kilograms toggle. No WooCommerce dependency.
@@ -37,6 +37,9 @@ Use [portare_unit_toggle] in an element that renders WordPress shortcodes. It wo
 Yes. WordPress colour pickers and a live preview update the button background, text colour, radius, edge offset and placement immediately. Preview buttons demonstrate both unit states. Changes stay inside the settings preview until Save Changes; the live website and browser unit preference are not modified by preview clicks.
 
 == Changelog ==
+= 0.1.9 =
+Unit-button halo now pulses for ten seconds on the homepage and three seconds on other frontend pages, then stops completely. Reduced-motion visitors remain excluded.
+
 = 0.1.8 =
 Added a homepage-only four-second golden halo to draw attention to the unit button. Stops completely, respects reduced motion and does not replay when units are toggled.
 
