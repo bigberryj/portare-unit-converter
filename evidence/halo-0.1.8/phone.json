@@ -1,0 +1,103 @@
+{
+  "checks": [
+    "installed 0.1.8 CSS on normal homepage",
+    "one initial animation starts and ends",
+    "finishes at four seconds",
+    "halo actually visible during initial cue",
+    "halo fully invisible afterward",
+    "finite decorative layer cannot intercept clicks",
+    "no button movement or resizing during animation",
+    "physical button click still changes units",
+    "toggle and refresh do not restart halo",
+    "no horizontal overflow",
+    "reduced-motion homepage has no animation",
+    "non-homepage has no halo",
+    "shipped density parser regression (no density label in current Features content)"
+  ],
+  "count": 13,
+  "initial_timing": {
+    "starts": [
+      {
+        "name": "puc-intro-halo",
+        "pseudo": "::after",
+        "time": 1545.2000000476837
+      }
+    ],
+    "ends": [
+      {
+        "elapsed": 4,
+        "pseudo": "::after"
+      }
+    ],
+    "samples": [
+      {
+        "ms": 250,
+        "opacity": "0.358729",
+        "animation": "puc-intro-halo",
+        "iterations": "1",
+        "pointer": "none",
+        "rect": {
+          "x": 249.671875,
+          "y": 780,
+          "width": 120.328125,
+          "height": 44,
+          "top": 780,
+          "right": 370,
+          "bottom": 824,
+          "left": 249.671875
+        }
+      },
+      {
+        "ms": 900,
+        "opacity": "0.923094",
+        "animation": "puc-intro-halo",
+        "iterations": "1",
+        "pointer": "none",
+        "rect": {
+          "x": 249.671875,
+          "y": 780,
+          "width": 120.328125,
+          "height": 44,
+          "top": 780,
+          "right": 370,
+          "bottom": 824,
+          "left": 249.671875
+        }
+      },
+      {
+        "ms": 2200,
+        "opacity": "0.805436",
+        "animation": "puc-intro-halo",
+        "iterations": "1",
+        "pointer": "none",
+        "rect": {
+          "x": 249.671875,
+          "y": 780,
+          "width": 120.328125,
+          "height": 44,
+          "top": 780,
+          "right": 370,
+          "bottom": 824,
+          "left": 249.671875
+        }
+      },
+      {
+        "ms": 4300,
+        "opacity": "0",
+        "animation": "puc-intro-halo",
+        "iterations": "1",
+        "pointer": "none",
+        "rect": {
+          "x": 249.671875,
+          "y": 780,
+          "width": 120.328125,
+          "height": 44,
+          "top": 780,
+          "right": 370,
+          "bottom": 824,
+          "left": 249.671875
+        }
+      }
+    ]
+  }
+}

@@ -27,6 +27,10 @@ PHP 7.4+ and WordPress 6.0+. No WooCommerce dependency, external service, conver
 
 The button reports the active display units. Clicking `Units: in` changes supported inch and pound measurements to centimeters and kilograms; clicking `Units: cm` restores the exact original authored text, rather than converting rounded values back mathematically.
 
+## Homepage introduction
+
+On each homepage load, the unit button has a soft golden halo that fades out completely after four seconds. It does not loop or replay when changing units and does not run on other pages. Visitors requesting reduced motion get the unchanged static button. This is a CSS-only decorative layer: no extra requests, timers, settings, storage or content changes.
+
 ## What gets converted
 
 Supported text includes integer/decimal inch measurements, fractions, Unicode fractions, ranges, and dimensional groups with explicit inch units. Examples include `72" L x 30" W`, `3/8″ wide`, and dynamically loaded quote option labels such as `30" h`. Pound measurements support lb/lbs/pound/pounds, decimals, fractions, ranges and comma-grouped thousands using 1 lb = 0.45359237 kg. One toggle changes both length and weight; the same decimal setting applies to both. Numbers without supported units remain untouched. Density labels such as `34 lbs/cu.ft`, `lb/ft³` and pounds per cubic foot convert to kg/m³ using 0.45359237 / 0.3048³; `34 lbs/cu.ft` displays as `544.6 kg/m³` at one decimal. Mixed pounds/ounces, force, torque, unsupported compound units and obvious British-currency contexts are conservatively excluded.

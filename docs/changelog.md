@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.8 — 2026-12-14
+
+- Added a homepage-only four-second golden halo on unit controls, fading completely and never looping.
+- Uses a non-intercepting pseudo-element, preserving button dimensions, interaction, focus styling and normal shadow.
+- Respects prefers-reduced-motion and does not replay on toggle/DOM refresh. No JavaScript, settings, storage or schema changes.
+
 ## 0.1.7 — 2026-12-14
 
 - Added complete density-unit parsing before ordinary mass conversion: lbs/cu.ft, cubic foot/feet and ft³/ft^3/ft3 notation convert to kg/m³.
